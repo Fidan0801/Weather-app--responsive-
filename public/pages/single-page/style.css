@@ -80,7 +80,7 @@ input[type="button"] {
 }
 
 .search h1 {
-  font-size: 50px;
+  font-size: calc(50px + 0.01vw);
 }
 
 .container--grid {
@@ -145,7 +145,6 @@ input[type="button"] {
 
 .metric {
   border-radius: 10px;
-  text-indent: 20px;
 }
 
 .days {
@@ -209,9 +208,7 @@ select:open::picker-icon {
 }
 
 .hour {
-  display: grid;
-  grid-template-columns: 10px 10fr 1fr 10px;
-  justify-content: space-around;
+  display: flex;
   align-items: center;
   border-radius: 10px;
   margin: 0 auto;
@@ -219,17 +216,28 @@ select:open::picker-icon {
   width: 90%;
 }
 
-.hour div:nth-child(2) {
+.hour__content {
   display: flex;
-  gap: 15px;
+  margin: 0 auto;
+  width: 90%;
+  justify-content: space-between;
+}
+
+.hour div:first-child {
+  display: flex;
+  gap: 10px;
   align-items: center;
 }
 
 .hourly__forecast {
   background-color: rgba(128, 128, 128, 0.381);
-  height: fit-content;
   border-radius: 15px;
   padding: 25px 0;
+  height: fit-content;
+}
+
+.hour img {
+ width: 18px;
 }
 
 .hours {
@@ -237,28 +245,45 @@ select:open::picker-icon {
   gap: 10px;
 }
 
+.metric__content {
+  width: 80%;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
 @media (max-width: 380px) {
   .metrics {
     grid-template-columns: repeat(2, 1fr);
   }
-
 }
 
 @media (max-width: 476px) {
-  .content {
+
+  .content  {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
     text-align: center;
   }
-}
 
+  .content div:nth-child(2) {
+    position: relative;
+    left: 40px
+  }
+
+}
 
 @media (max-width: 900px) {
   .container--grid {
     grid-template-columns: 1fr;
   }
 
+  .hour {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
   .search div {
     display: flex;
     flex-direction: column;
@@ -270,10 +295,11 @@ select:open::picker-icon {
   input[type="button"] {
     width: 100%;
   }
-
-  .hour {
-    width: 90%;
-  }
-
 }
 
+@media(max-width:260px) {
+  input[type="search"] {
+    width: fit-content;
+    margin: 0 auto;
+  }
+}
